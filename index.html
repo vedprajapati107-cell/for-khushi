@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Khushi ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .container {
+      color: white;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 10px;
+    }
+
+    #countdown {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    #yes {
+      padding: 15px 35px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: #ff2e63;
+      color: white;
+    }
+
+    /* 🔴 NO BUTTON — FIXED & SAFE */
+    #no {
+      padding: 15px 35px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: white;
+      color: #ff2e63;
+
+      position: fixed;
+      left: 50%;
+      top: 65%;
+      transform: translate(-50%, -50%);
+      transition: left 0.4s ease, top 0.4s ease;
+      z-index: 5;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); }
+      100% { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🎵 Background Music (mobile-safe) -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_02c1a10a8b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Khushi, will you be my Valentine? ❤️</h1>
+  <div id="countdown"></div>
+
+  <button id="yes" onclick="openLove()">YES 💕</button>
+</div>
+
+<!-- NO button is intentionally outside container -->
+<button id="no">NO 🙈</button>
+
+<script>
+  /* 🎵 Play music on first interaction */
+  const music = document.getElementById("bgMusic");
+  function playMusic() {
+    music.play().catch(() => {});
+    document.removeEventListener("click", playMusic);
+    document.removeEventListener("touchstart", playMusic);
+  }
+  document.addEventListener("click", playMusic);
+  document.addEventListener("touchstart", playMusic);
+
+  /* 😈 NO button moves randomly BUT STAYS ON SCREEN */
+  const noBtn = document.getElementById("no");
+
+  noBtn.addEventListener("click", () => {
+    const btnWidth = noBtn.offsetWidth;
+    const btnHeight = noBtn.offsetHeight;
+    const padding = 20;
+
+    const maxX = window.innerWidth - btnWidth - padding;
+    const maxY = window.innerHeight - btnHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+  });
+
+  function openLove() {
+    window.location.href = "love.html";
+  }
+
+  /* ❤️ Floating hearts */
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+
+  /* ⏳ Countdown */
+  const countdown = document.getElementById("countdown");
+  const valentines = new Date("February 14, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = Date.now();
+    const diff = valentines - now;
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+
+    countdown.innerHTML =
+      `⏳ ${d} days ${h} hrs ${m} mins to Valentine’s Day 💖`;
+  }, 1000);
+</script>
+
+</body>
+</html>

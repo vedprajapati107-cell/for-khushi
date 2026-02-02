@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Khushi ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+}
+
+/* 🎞️ Background slideshow */
+.slideshow {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: fadeZoom 18s infinite;
+  filter: blur(6px);
+}
+
+@keyframes fadeZoom {
+  0% { opacity: 0; transform: scale(1); }
+  10% { opacity: 1; }
+  40% { opacity: 1; transform: scale(1.1); }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 🌙 Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: -2;
+}
+
+/* 💌 Center card */
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 30px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 500px;
+  text-align: center;
+  animation: pop 1.8s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  color: #ff2e63;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+/* 💍 Final reveal */
+.final {
+  margin-top: 20px;
+  font-size: 1.5em;
+  color: #ff2e63;
+  opacity: 0;
+  animation: reveal 3s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ❤️ Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 25px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background music (may need user interaction on mobile) -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_02c1a10a8b.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slideshow" id="slideshow"></div>
+<div class="overlay"></div>
+
+<div class="container">
+  <div class="card">
+    <h1>Khushi ❤️</h1>
+    <p>
+      From the moment you came into my life,<br>
+      every ordinary day started feeling special.<br><br>
+
+      This page is made of code,<br>
+      but what I feel for you is made of heartbeats.<br><br>
+
+      Thank you for choosing me.<br>
+      I can't wait to hold your hand this Valentine’s
+      and make memories that last forever 💕
+    </p>
+
+    <div class="final">
+      I love you sooooooo muchhhhhhhhh MARIII BACHUDIIIII 💍❤️
+    </div>
+  </div>
+</div>
+
+<script>
+/* 🔀 SLIDESHOW IMAGES (GitHub Pages safe) */
+const images = [
+  "images/img1.jpeg",
+  "images/img2.jpeg",
+  "images/img3.jpeg",
+  "images/img4.jpeg",
+  "images/img5.jpeg",
+  "images/img6.jpeg",
+  "images/img7.jpeg",
+  "images/img8.jpeg",
+  "images/img9.jpeg",
+  "images/img10.jpeg",
+  "images/img11.jpeg",
+  "images/img12.jpeg",
+  "images/img13.jpeg"
+];
+
+function shuffle(arr) {
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+const slideshow = document.getElementById("slideshow");
+let index = 0;
+let shuffled = shuffle([...images]);
+
+function showSlide() {
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  slide.style.backgroundImage = `url('${shuffled[index]}')`;
+  slideshow.appendChild(slide);
+
+  setTimeout(() => slide.remove(), 18000);
+
+  index++;
+  if (index >= shuffled.length) {
+    shuffled = shuffle([...images]);
+    index = 0;
+  }
+}
+
+showSlide();
+setInterval(showSlide, 6000);
+
+/* ❤️ Floating hearts */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 400);
+
+/* 🎵 Play music on first click (browser safe) */
+document.body.addEventListener("click", () => {
+  document.getElementById("bgMusic").play();
+}, { once: true });
+</script>
+
+</body>
+</html>
