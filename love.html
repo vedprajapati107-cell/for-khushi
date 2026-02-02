@@ -31,9 +31,9 @@ body {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0;
-  animation: fadeZoom 18s infinite;
   filter: blur(6px);
+  animation: fadeZoom 18s infinite;
+  opacity: 0;
 }
 
 @keyframes fadeZoom {
@@ -61,13 +61,13 @@ body {
 }
 
 .card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255,255,255,0.92);
   padding: 30px;
   border-radius: 20px;
   width: 85%;
   max-width: 500px;
   text-align: center;
-  animation: pop 1.8s ease;
+  animation: pop 1.6s ease;
 }
 
 @keyframes pop {
@@ -86,7 +86,6 @@ p {
   line-height: 1.6;
 }
 
-/* 💍 Final reveal */
 .final {
   margin-top: 20px;
   font-size: 1.5em;
@@ -117,7 +116,6 @@ p {
 
 <body>
 
-<!-- 🎵 Background music (may need user interaction on mobile) -->
 <audio id="bgMusic" loop>
   <source src="https://cdn.pixabay.com/download/audio/2023/02/28/audio_02c1a10a8b.mp3" type="audio/mpeg">
 </audio>
@@ -147,21 +145,20 @@ p {
 </div>
 
 <script>
-/* 🔀 SLIDESHOW IMAGES (GitHub Pages safe) */
 const images = [
-  "images/img1.jpeg",
-  "images/img2.jpeg",
-  "images/img3.jpeg",
-  "images/img4.jpeg",
-  "images/img5.jpeg",
-  "images/img6.jpeg",
-  "images/img7.jpeg",
-  "images/img8.jpeg",
-  "images/img9.jpeg",
-  "images/img10.jpeg",
-  "images/img11.jpeg",
-  "images/img12.jpeg",
-  "images/img13.jpeg"
+  "./images/img1.jpeg",
+  "./images/img2.jpeg",
+  "./images/img3.jpeg",
+  "./images/img4.jpeg",
+  "./images/img5.jpeg",
+  "./images/img6.jpeg",
+  "./images/img7.jpeg",
+  "./images/img8.jpeg",
+  "./images/img9.jpeg",
+  "./images/img10.jpeg",
+  "./images/img11.jpeg",
+  "./images/img12.jpeg",
+  "./images/img13.jpeg"
 ];
 
 function shuffle(arr) {
@@ -190,7 +187,6 @@ function showSlide() {
 showSlide();
 setInterval(showSlide, 6000);
 
-/* ❤️ Floating hearts */
 setInterval(() => {
   const heart = document.createElement("div");
   heart.className = "heart";
@@ -200,7 +196,6 @@ setInterval(() => {
   setTimeout(() => heart.remove(), 7000);
 }, 400);
 
-/* 🎵 Play music on first click (browser safe) */
 document.body.addEventListener("click", () => {
   document.getElementById("bgMusic").play();
 }, { once: true });
